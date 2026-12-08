@@ -1,8 +1,0 @@
-﻿{
-  "name": "paezhub/backend",
-  "require": {
-    "php": "^8.2",
-    "ext-pdo": "*",
-    "ext-pdo_mysql": "*"
-  }
-}

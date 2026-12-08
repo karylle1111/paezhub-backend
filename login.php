@@ -1,6 +1,5 @@
 <?php
 
-// Local development version.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
@@ -120,7 +119,8 @@ try {
         echo json_encode(['error' => 'Incorrect email or password.']);
         exit;
     }
-        if ($user['deleted_at'] !== null) {
+
+    if ($user['deleted_at'] !== null) {
         $db->rollBack();
 
         http_response_code(403);
@@ -129,6 +129,7 @@ try {
         ]);
         exit;
     }
+
     if ($user['suspended_at'] !== null) {
         $db->rollBack();
 
@@ -138,6 +139,7 @@ try {
         ]);
         exit;
     }
+
     $clearCounter = $db->prepare(
         'UPDATE login_attempts
          SET failed_attempts = 0, locked_until = NULL
@@ -154,9 +156,13 @@ try {
 
     $db->commit();
 
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
+        'secure' => $isHttps,
     ]);
 
     session_start();
@@ -179,6 +185,7 @@ try {
         $db->rollBack();
     }
 
+    error_log('Login error: ' . $error->getMessage());
     http_response_code(500);
     echo json_encode(['error' => 'Login is temporarily unavailable.']);
 }
