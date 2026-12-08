@@ -1,0 +1,7 @@
+ALTER TABLE paez_hub.users
+    ADD COLUMN first_name VARCHAR(100) NULL,
+    ADD COLUMN middle_name VARCHAR(100) NULL,
+    ADD COLUMN last_name VARCHAR(100) NULL,
+    ADD COLUMN name_suffix VARCHAR(30) NULL,
+    ADD COLUMN sex VARCHAR(30) NULL,
+    ADD COLUMN birthdate DATE NULL;

@@ -1,0 +1,2 @@
+ALTER TABLE paez_hub.classes
+    ADD COLUMN archived_at DATETIME NULL DEFAULT NULL;
